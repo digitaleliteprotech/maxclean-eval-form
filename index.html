@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rapport d'Avancement - Projet MaxClean</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f8fafc; color: #0f172a; }
+        .chart-container { position: relative; width: 100%; max-width: 600px; margin-left: auto; margin-right: auto; height: 350px; max-height: 400px; }
+        @media (min-width: 768px) { .chart-container { height: 400px; } }
+        .glass-panel { background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(10px); border: 1px solid #e2e8f0; }
+        .nav-active { background-color: #1e3a8a; color: white; font-weight: 600; border-radius: 0.5rem; }
+        .nav-inactive { color: #475569; transition: all 0.2s; border-radius: 0.5rem; }
+        .nav-inactive:hover { background-color: #e0e7ff; color: #1e3a8a; }
+        .section-content { display: none; animation: fadeIn 0.4s ease-in-out; }
+        .section-active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        .progress-ring { width: 150px; height: 150px; border-radius: 50%; background: conic-gradient(#1e3a8a 97%, #e2e8f0 0); display: flex; align-items: center; justify-content: center; }
+        .progress-inner { width: 120px; height: 120px; border-radius: 50%; background-color: white; display: flex; align-items: center; justify-content: center; flex-direction: column; }
+    </style>
+    <!-- Chosen Palette: Arrière-plan Slate (#f8fafc) pour la clarté, Bleu Tech (#1e3a8a) pour la structure principale et la confiance, Orange (#ea580c) pour les accents et rappels de la marque/Orange Money. -->
+    <!-- Application Structure Plan: Structure en tableau de bord (Dashboard) SPA. Navigation latérale (ou supérieure sur mobile) permettant de basculer entre des vues thématiques : Vue d'ensemble, Architecture, Fonctionnalités, Finances, Prochaines étapes. Cette approche non linéaire permet aux décideurs de MaxClean d'explorer rapidement les métriques qui les intéressent le plus, rendant un rapport statique hautement interactif et digeste. -->
+    <!-- Visualization & Content Choices: Graphiques en anneau (CSS) pour l'avancement global (97%) ciblant l'impact immédiat. Chart.js (Donut et Barres) pour les données financières afin de comparer les dépenses et restes à payer. Grilles interactives CSS/Tailwind avec icônes Unicode pour l'architecture et les fonctionnalités, favorisant l'exploration sans alourdir la page avec des bibliothèques externes. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+</head>
+<body class="flex flex-col md:flex-row min-h-screen">
+
+    <nav class="w-full md:w-64 glass-panel md:h-screen md:sticky top-0 shadow-lg z-10 flex flex-col justify-between">
+        <div class="p-6">
+            <div class="text-2xl font-bold text-blue-900 mb-2 tracking-tight">MAXCLEAN</div>
+            <div class="text-xs font-semibold text-orange-600 uppercase tracking-widest mb-8">Portail d'Avancement</div>
+            
+            <ul class="space-y-2" id="nav-menu">
+                <li><button data-target="overview" class="w-full text-left px-4 py-3 nav-active transition-colors flex items-center gap-3"><span>📊</span> Vue d'ensemble</button></li>
+                <li><button data-target="architecture" class="w-full text-left px-4 py-3 nav-inactive transition-colors flex items-center gap-3"><span>🏗️</span> Architecture</button></li>
+                <li><button data-target="features" class="w-full text-left px-4 py-3 nav-inactive transition-colors flex items-center gap-3"><span>⚙️</span> Fonctionnalités</button></li>
+                <li><button data-target="financials" class="w-full text-left px-4 py-3 nav-inactive transition-colors flex items-center gap-3"><span>💰</span> Bilan Financier</button></li>
+                <li><button data-target="nextsteps" class="w-full text-left px-4 py-3 nav-inactive transition-colors flex items-center gap-3"><span>🚀</span> Prochaines Étapes</button></li>
+            </ul>
+        </div>
+        <div class="p-6 border-t border-slate-200">
+            <div class="text-xs text-slate-500">Projet par</div>
+            <div class="font-bold text-slate-800 text-sm">Digital Elite Pro Technologies</div>
+            <div class="text-xs text-slate-400 mt-1">Mise à jour: 14 Mai 2026</div>
+        </div>
+    </nav>
+
+    <main class="flex-1 p-6 md:p-10 lg:p-14 overflow-y-auto w-full">
+
+        <section id="overview" class="section-content section-active max-w-5xl mx-auto">
+            <header class="mb-10">
+                <h1 class="text-4xl font-extrabold text-slate-800 mb-4">Rapport de Réalisation : App d'Évaluation</h1>
+                <p class="text-lg text-slate-600 leading-relaxed">
+                    Ce tableau de bord interactif présente l'état final du projet de développement de l'application web de suivi et d'évaluation des prestations terrain pour <strong class="text-blue-900">MaxClean Sénégal</strong>. Naviguez à travers les différentes sections pour explorer les réalisations techniques, fonctionnelles et financières.
+                </p>
+            </header>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <div class="glass-panel p-8 rounded-2xl shadow-sm flex flex-col items-center justify-center text-center lg:col-span-1 border-t-4 border-blue-900">
+                    <h2 class="text-xl font-bold text-slate-800 mb-6">Taux d'Achèvement</h2>
+                    <div class="progress-ring shadow-inner">
+                        <div class="progress-inner shadow-md">
+                            <span class="text-4xl font-black text-blue-900">97%</span>
+                            <span class="text-xs font-semibold text-slate-500 uppercase mt-1">Finalisé</span>
+                        </div>
+                    </div>
+                    <p class="mt-6 text-sm text-slate-600">Le projet est en phase de recette finale. Les fondations structurelles sont totalement achevées.</p>
+                </div>
+
+                <div class="glass-panel p-8 rounded-2xl shadow-sm lg:col-span-2 flex flex-col justify-center">
+                    <h2 class="text-2xl font-bold text-slate-800 mb-4">Résumé Exécutif</h2>
+                    <p class="text-slate-600 mb-4 leading-relaxed">
+                        Toutes les étapes critiques, de la conception fonctionnelle à l'architecture technique, en passant par le design des interfaces (UI/UX) et le déploiement de la base de données, sont entièrement finalisées. 
+                    </p>
+                    <p class="text-slate-600 leading-relaxed">
+                        L'application est aujourd'hui <strong>fonctionnelle, sécurisée</strong>, et prête à entamer sa phase de recette (tests finaux) avant la livraison définitive. L'approche modulaire adoptée garantit une maintenabilité et une évolutivité optimales pour le futur de MaxClean.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <section id="architecture" class="section-content max-w-5xl mx-auto">
+            <header class="mb-10">
+                <h1 class="text-3xl font-extrabold text-slate-800 mb-4">Architecture de la Solution</h1>
+                <p class="text-lg text-slate-600 leading-relaxed">
+                    Découvrez la structure technique de l'application. Conçue selon une architecture "Full-Stack Serverless" moderne, elle est divisée en deux couches indépendantes garantissant performance, sécurité et intégration future facile avec d'autres SI.
+                </p>
+            </header>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 relative">
+                <div class="glass-panel p-8 rounded-2xl shadow-sm border-l-4 border-blue-600 relative z-10 hover:shadow-md transition-shadow">
+                    <div class="text-4xl mb-4">📱</div>
+                    <h3 class="text-2xl font-bold text-slate-800 mb-2">Front-End</h3>
+                    <p class="text-sm font-semibold text-blue-600 mb-4">Interface Utilisateur & Interaction</p>
+                    <ul class="space-y-3 text-slate-700">
+                        <li class="flex items-start gap-2"><span>▪️</span> <strong>Technologies :</strong> React 19, Next.js 16, Tailwind CSS</li>
+                        <li class="flex items-start gap-2"><span>▪️</span> <strong>Rôle :</strong> Gère toutes les interactions fluides avec les équipes MaxClean et l'administration centrale.</li>
+                        <li class="flex items-start gap-2"><span>▪️</span> <strong>Atout :</strong> Rendu visuel ergonomique et "Responsive" (parfaite adaptation aux écrans mobiles et ordinateurs de bureau).</li>
+                    </ul>
+                </div>
+
+                <div class="hidden md:flex absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 z-0 text-slate-300 text-6xl">
+                    ⇄
+                </div>
+
+                <div class="glass-panel p-8 rounded-2xl shadow-sm border-r-4 border-orange-500 relative z-10 hover:shadow-md transition-shadow">
+                    <div class="text-4xl mb-4">⚙️</div>
+                    <h3 class="text-2xl font-bold text-slate-800 mb-2">Back-End</h3>
+                    <p class="text-sm font-semibold text-orange-600 mb-4">Logique Métier & Sécurité</p>
+                    <ul class="space-y-3 text-slate-700">
+                        <li class="flex items-start gap-2"><span>▪️</span> <strong>Technologies :</strong> Server Actions (Next.js), Neon Postgres, Better Auth</li>
+                        <li class="flex items-start gap-2"><span>▪️</span> <strong>Rôle :</strong> Gestion de la sécurité des accès, traitements complexes des données et intégrations d'API (SMS, Paiement).</li>
+                        <li class="flex items-start gap-2"><span>▪️</span> <strong>Atout :</strong> Hébergement Serverless ne nécessitant pas de maintenance lourde de serveurs dédiés.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="mt-8 bg-blue-50 p-6 rounded-xl border border-blue-100 flex items-center gap-4">
+                <div class="text-3xl">📈</div>
+                <div>
+                    <h4 class="font-bold text-blue-900">Évolutivité (Scalability) Anticipée</h4>
+                    <p class="text-sm text-slate-700 mt-1">L'architecture est prête pour l'ajout futur de statistiques analytiques, génération de rapports PDF, et pointage GPS des équipes, avec des coûts de développement réduits et sans refonte du code actuel.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="features" class="section-content max-w-5xl mx-auto">
+            <header class="mb-10">
+                <h1 class="text-3xl font-extrabold text-slate-800 mb-4">Fonctionnalités Déployées</h1>
+                <p class="text-lg text-slate-600 leading-relaxed">
+                    Explorez les modules développés et actuellement opérationnels. Cliquez sur chaque carte pour simuler une interaction et comprendre la valeur ajoutée de chaque fonctionnalité au sein de l'écosystème MaxClean.
+                </p>
+            </header>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="features-grid">
+            </div>
+            
+            <div id="feature-detail" class="mt-8 p-6 glass-panel rounded-xl shadow-sm hidden border border-orange-200 bg-orange-50/30">
+                <h3 id="fd-title" class="text-xl font-bold text-slate-800 mb-2"></h3>
+                <p id="fd-desc" class="text-slate-700"></p>
+            </div>
+        </section>
+
+        <section id="financials" class="section-content max-w-5xl mx-auto">
+            <header class="mb-10">
+                <h1 class="text-3xl font-extrabold text-slate-800 mb-4">Bilan Financier Transparent</h1>
+                <p class="text-lg text-slate-600 leading-relaxed">
+                    Cette section offre une vue claire et interactive sur la situation financière du projet, comparant le budget global, les versements déjà effectués par MaxClean et le solde restant dû pour la clôture.
+                </p>
+            </header>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
+                <div class="glass-panel p-6 rounded-2xl shadow-sm flex flex-col">
+                    <h3 class="text-lg font-bold text-slate-800 mb-4 text-center">Répartition du Budget Global</h3>
+                    <div class="chart-container flex-grow">
+                        <canvas id="budgetChart"></canvas>
+                    </div>
+                    <div class="mt-4 text-center">
+                        <span class="text-2xl font-black text-slate-800">1 475 000 FCFA</span>
+                        <p class="text-sm font-semibold text-slate-500 uppercase">Coût Total Convenu</p>
+                    </div>
+                </div>
+
+                <div class="glass-panel p-6 rounded-2xl shadow-sm flex flex-col">
+                    <h3 class="text-lg font-bold text-slate-800 mb-4 text-center">Historique des Versements</h3>
+                    <div class="chart-container flex-grow">
+                        <canvas id="paymentsChart"></canvas>
+                    </div>
+                    <div class="mt-4 text-center">
+                        <span class="text-2xl font-black text-blue-700">650 000 FCFA</span>
+                        <p class="text-sm font-semibold text-slate-500 uppercase">Total Encaissé</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-slate-800 text-white p-6 rounded-2xl shadow-lg flex flex-col md:flex-row items-center justify-between gap-6">
+                <div>
+                    <h4 class="text-xl font-bold mb-1">Reste à Recouvrer</h4>
+                    <p class="text-slate-300 text-sm">Ce solde inclut la phase finale de livraison et de mise en production (les 3% restants).</p>
+                </div>
+                <div class="text-right bg-slate-900 py-3 px-6 rounded-xl border border-slate-700">
+                    <div class="text-3xl font-black text-orange-500">825 000 FCFA</div>
+                </div>
+            </div>
+        </section>
+
+        <section id="nextsteps" class="section-content max-w-5xl mx-auto">
+            <header class="mb-10">
+                <h1 class="text-3xl font-extrabold text-slate-800 mb-4">Prochaines Étapes (Phase finale)</h1>
+                <p class="text-lg text-slate-600 leading-relaxed">
+                    Pour atteindre les 100% et clôturer formellement le projet, voici la liste des actions programmées pour les jours à venir.
+                </p>
+            </header>
+
+            <div class="space-y-4">
+                <div class="glass-panel p-6 rounded-xl shadow-sm flex items-center gap-6 border-l-4 border-blue-900 cursor-pointer hover:bg-slate-50 transition-colors">
+                    <div class="text-3xl opacity-50">1️⃣</div>
+                    <div>
+                        <h3 class="text-lg font-bold text-slate-800">Tests finaux (UAT)</h3>
+                        <p class="text-slate-600">User Acceptance Testing : Vérification globale des flux avec les équipes de MaxClean en environnement réel (Staging).</p>
+                    </div>
+                </div>
+
+                <div class="glass-panel p-6 rounded-xl shadow-sm flex items-center gap-6 border-l-4 border-slate-300 cursor-pointer hover:bg-slate-50 transition-colors">
+                    <div class="text-3xl opacity-50">2️⃣</div>
+                    <div>
+                        <h3 class="text-lg font-bold text-slate-800">Mise en Production (Go-Live)</h3>
+                        <p class="text-slate-600">Déploiement final et sécurisé de la base de données et de l'application sur le domaine officiel de MaxClean.</p>
+                    </div>
+                </div>
+
+                <div class="glass-panel p-6 rounded-xl shadow-sm flex items-center gap-6 border-l-4 border-slate-300 cursor-pointer hover:bg-slate-50 transition-colors">
+                    <div class="text-3xl opacity-50">3️⃣</div>
+                    <div>
+                        <h3 class="text-lg font-bold text-slate-800">Remise des Livrables</h3>
+                        <p class="text-slate-600">Fourniture du manuel d'utilisation complet pour les administrateurs et réalisation de la passation technique.</p>
+                    </div>
+                </div>
+
+                <div class="glass-panel p-6 rounded-xl shadow-sm flex items-center gap-6 border-l-4 border-orange-500 cursor-pointer hover:bg-slate-50 transition-colors">
+                    <div class="text-3xl opacity-50">4️⃣</div>
+                    <div>
+                        <h3 class="text-lg font-bold text-slate-800">Clôture Administrative</h3>
+                        <p class="text-slate-600">Signature du PV de réception définitif et règlement du solde restant dû (825 000 FCFA).</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        const state = {
+            currentSection: 'overview',
+            chartsRendered: false
+        };
+
+        const featuresData = [
+            { id: 1, icon: '👥', title: 'Gestion Utilisateurs', short: 'Création & profils équipes', detail: 'Création, modification et administration des profils des équipes MaxClean. Inclut la gestion stricte des rôles (Administrateurs vs Utilisateurs terrain) pour la sécurité des accès.' },
+            { id: 2, icon: '⭐', title: 'Évaluations (Feedback)', short: 'Collecte avis clients', detail: 'Système de collecte et affichage des avis partenaires/clients. Visualisation claire des notations (étoiles) et par critères spécifiques (respect des horaires, normes de nettoyage).' },
+            { id: 3, icon: '📊', title: 'Tableau de Bord', short: 'Interface de pilotage', detail: 'Dashboard centralisé offrant une vue d\'ensemble instantanée sur l\'état global du système et les indicateurs clés de performance (KPI) des différentes équipes déployées.' },
+            { id: 4, icon: '🤝', title: 'Gestion Clients (Bonus)', short: 'Portefeuille centralisé', detail: 'Module ajouté gracieusement au périmètre initial pour optimiser l\'exploitation du système. Il permet à MaxClean un suivi centralisé et efficace de son portefeuille client.' },
+            { id: 5, icon: '💬', title: 'Notifications SMS', short: 'Alertes automatisées', detail: 'Intégration d\'une API de messagerie permettant l\'envoi d\'alertes instantanées ou de relances automatisées aux utilisateurs pour garantir la réactivité.' },
+            { id: 6, icon: '💳', title: 'Paiement Mobile', short: 'Intégration Orange Money', detail: 'Tunnel de paiement sécurisé (via OTP ou QR Code) permettant le rechargement autonome de crédits SMS ou l\'activation de services Premium directement depuis l\'application.' }
+        ];
+
+        function initNavigation() {
+            const navButtons = document.querySelectorAll('#nav-menu button');
+            const sections = document.querySelectorAll('.section-content');
+
+            navButtons.forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    const targetId = e.currentTarget.getAttribute('data-target');
+                    
+                    navButtons.forEach(b => {
+                        b.classList.remove('nav-active');
+                        b.classList.add('nav-inactive');
+                    });
+                    
+                    e.currentTarget.classList.remove('nav-inactive');
+                    e.currentTarget.classList.add('nav-active');
+
+                    sections.forEach(sec => {
+                        sec.classList.remove('section-active');
+                    });
+                    document.getElementById(targetId).classList.add('section-active');
+
+                    if (targetId === 'financials' && !state.chartsRendered) {
+                        renderCharts();
+                        state.chartsRendered = true;
+                    }
+                });
+            });
+        }
+
+        function renderFeatures() {
+            const grid = document.getElementById('features-grid');
+            const detailBox = document.getElementById('feature-detail');
+            const detailTitle = document.getElementById('fd-title');
+            const detailDesc = document.getElementById('fd-desc');
+
+            featuresData.forEach(feat => {
+                const card = document.createElement('div');
+                card.className = 'glass-panel p-6 rounded-xl cursor-pointer hover:shadow-lg transition-all transform hover:-translate-y-1 border border-slate-100';
+                card.innerHTML = `
+                    <div class="text-4xl mb-3">${feat.icon}</div>
+                    <h3 class="font-bold text-slate-800 text-lg leading-tight mb-1">${feat.title}</h3>
+                    <p class="text-sm text-slate-500">${feat.short}</p>
+                `;
+                
+                card.addEventListener('click', () => {
+                    document.querySelectorAll('#features-grid > div').forEach(c => c.classList.remove('ring-2', 'ring-orange-400'));
+                    card.classList.add('ring-2', 'ring-orange-400');
+                    
+                    detailTitle.innerHTML = `${feat.icon} Détails : ${feat.title}`;
+                    detailDesc.textContent = feat.detail;
+                    
+                    detailBox.classList.remove('hidden');
+                    detailBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                });
+
+                grid.appendChild(card);
+            });
+        }
+
+        function renderCharts() {
+            const budgetCtx = document.getElementById('budgetChart').getContext('2d');
+            const paymentsCtx = document.getElementById('paymentsChart').getContext('2d');
+
+            Chart.defaults.font.family = "'Segoe UI', sans-serif";
+            Chart.defaults.color = '#64748b';
+
+            new Chart(budgetCtx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Total Encaissé (FCFA)', 'Reste à Recouvrer (FCFA)'],
+                    datasets: [{
+                        data: [650000, 825000],
+                        backgroundColor: ['#1e3a8a', '#ea580c'],
+                        borderWidth: 0,
+                        hoverOffset: 10
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    cutout: '65%',
+                    plugins: {
+                        legend: { position: 'bottom', labels: { padding: 20, usePointStyle: true } },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    return ' ' + context.parsed.toLocaleString('fr-FR') + ' FCFA';
+                                }
+                            },
+                            backgroundColor: 'rgba(15, 23, 42, 0.9)',
+                            padding: 12,
+                            titleFont: { size: 14 },
+                            bodyFont: { size: 14, weight: 'bold' }
+                        }
+                    }
+                }
+            });
+
+            new Chart(paymentsCtx, {
+                type: 'bar',
+                data: {
+                    labels: [['Versement 1', '(Acompte)'], ['Versement 2', ''], ['Versement 3', ''], ['Versement 4', '(Actuel)']],
+                    datasets: [{
+                        label: 'Montant versé (FCFA)',
+                        data: [100000, 100000, 200000, 250000],
+                        backgroundColor: '#3b82f6',
+                        borderRadius: 6,
+                        hoverBackgroundColor: '#1d4ed8'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: { 
+                            beginAtZero: true,
+                            grid: { color: '#e2e8f0', drawBorder: false },
+                            ticks: { callback: function(value) { return value.toLocaleString('fr-FR'); } }
+                        },
+                        x: { grid: { display: false, drawBorder: false } }
+                    },
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    return ' ' + context.parsed.y.toLocaleString('fr-FR') + ' FCFA';
+                                }
+                            },
+                            backgroundColor: 'rgba(15, 23, 42, 0.9)',
+                            padding: 12
+                        }
+                    }
+                }
+            });
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            initNavigation();
+            renderFeatures();
+        });
+    </script>
+</body>
+</html>
